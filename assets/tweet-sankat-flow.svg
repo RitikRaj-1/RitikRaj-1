@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="390" viewBox="0 0 1200 390" role="img" aria-labelledby="title desc">
+<title id="title">TweetSankat disaster intelligence workflow</title>
+<desc id="desc">Tweets from the X API or manual JSON are stored in PostgreSQL, classified by Gemini, and exposed through REST APIs as structured relief intelligence.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071426"/><stop offset="1" stop-color="#101d36"/></linearGradient>
+  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#123d70"/><stop offset="1" stop-color="#102747"/></linearGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#43b9ff"/></marker>
+</defs>
+<rect width="1200" height="390" rx="24" fill="url(#bg)"/>
+<path d="M30 76H1170" stroke="#294365" stroke-width="1"/>
+<text x="56" y="53" fill="#f4f8ff" font-family="Inter,Arial,sans-serif" font-size="30" font-weight="700">TWEETSANKAT</text>
+<text x="1145" y="51" text-anchor="end" fill="#7ebfff" font-family="Inter,Arial,sans-serif" font-size="15">DISASTER INTELLIGENCE PIPELINE</text>
+<g font-family="Inter,Arial,sans-serif" text-anchor="middle">
+  <rect x="48" y="142" width="190" height="118" rx="16" fill="#102642" stroke="#329cf0" stroke-width="2"/>
+  <text x="143" y="178" fill="#7ecbff" font-size="16" font-weight="700">INGESTION</text>
+  <text x="143" y="207" fill="#f2f7ff" font-size="17">X API / Manual JSON</text>
+  <text x="143" y="233" fill="#9fb5d1" font-size="13">NDRF &amp; submitted tweets</text>
+
+  <rect x="294" y="142" width="174" height="118" rx="16" fill="#102642" stroke="#329cf0" stroke-width="2"/>
+  <text x="381" y="178" fill="#7ecbff" font-size="16" font-weight="700">PERSIST</text>
+  <text x="381" y="208" fill="#f2f7ff" font-size="18">TweetService</text>
+  <text x="381" y="233" fill="#9fb5d1" font-size="13">Deduplicate &amp; store</text>
+
+  <rect x="524" y="142" width="174" height="118" rx="16" fill="url(#blue)" stroke="#48c4ff" stroke-width="2" filter="url(#glow)"/>
+  <text x="611" y="178" fill="#8de3ff" font-size="16" font-weight="700">CLASSIFY</text>
+  <text x="611" y="208" fill="#f2f7ff" font-size="18">Gemini AI</text>
+  <text x="611" y="233" fill="#b3c8e2" font-size="13">Batch prediction + NER</text>
+
+  <rect x="754" y="142" width="174" height="118" rx="16" fill="#102642" stroke="#329cf0" stroke-width="2"/>
+  <text x="841" y="178" fill="#7ecbff" font-size="16" font-weight="700">STRUCTURE</text>
+  <text x="841" y="208" fill="#f2f7ff" font-size="18">Predictions</text>
+  <text x="841" y="233" fill="#9fb5d1" font-size="13">Needs · locations · entities</text>
+
+  <rect x="984" y="142" width="168" height="118" rx="16" fill="#102642" stroke="#329cf0" stroke-width="2"/>
+  <text x="1068" y="178" fill="#7ecbff" font-size="16" font-weight="700">SERVE</text>
+  <text x="1068" y="208" fill="#f2f7ff" font-size="18">REST APIs</text>
+  <text x="1068" y="233" fill="#9fb5d1" font-size="13">Relief response summaries</text>
+</g>
+<g fill="none" stroke="#43b9ff" stroke-width="3" marker-end="url(#arrow)">
+  <path d="M238 201H284"/><path d="M468 201H514"/><path d="M698 201H744"/><path d="M928 201H974"/>
+</g>
+<g font-family="Inter,Arial,sans-serif" text-anchor="middle">
+  <rect x="294" y="294" width="174" height="54" rx="12" fill="#0c1b30" stroke="#31577e"/>
+  <text x="381" y="327" fill="#a9c6e5" font-size="15">PostgreSQL · Tweets</text>
+  <rect x="754" y="294" width="174" height="54" rx="12" fill="#0c1b30" stroke="#31577e"/>
+  <text x="841" y="327" fill="#a9c6e5" font-size="15">PostgreSQL · Predictions</text>
+</g>
+<g fill="none" stroke="#6b9ac8" stroke-width="2" stroke-dasharray="6 6"><path d="M381 260V284"/><path d="M841 260V284"/></g>
+<text x="600" y="375" text-anchor="middle" fill="#7697bd" font-family="Inter,Arial,sans-serif" font-size="13">Java 21  ·  Spring Boot 4.1  ·  PostgreSQL  ·  Flyway  ·  Gemini  ·  X API v2</text>
+</svg>
