@@ -16,26 +16,18 @@ jobs:
       - name: Checkout profile repository
         uses: actions/checkout@v6
 
-      - name: Generate GitHub stats card
-        uses: stats-organization/github-readme-stats-action@v2
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&hide_border=true&theme=transparent&rank_icon=github
-          path: profile/stats.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+          node-version: 22
 
-      - name: Generate top languages card
-        uses: stats-organization/github-readme-stats-action@v2
-        with:
-          card: top-langs
-          options: username=${{ github.repository_owner }}&layout=compact&hide_border=true&theme=transparent&langs_count=6
-          path: profile/top-langs.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Refresh contribution activity card
+        run: node scripts/update-activity.mjs
 
       - name: Commit updated cards
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/*.svg
-          git commit -m "chore: update GitHub profile stats" || exit 0
+          git add assets/readme/activity.svg
+          git commit -m "chore: update GitHub profile activity" || exit 0
           git push
